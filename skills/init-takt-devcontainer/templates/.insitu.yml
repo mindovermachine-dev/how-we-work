@@ -78,6 +78,7 @@ inventory:
       command -v cspell
       if [ $? -ne 0 ]; then
         npm install -g cspell @cspell/dict-da-dk
+      fi
 
   - id: "fix-markdown"
     name: "Fix all fixable markdown issues"

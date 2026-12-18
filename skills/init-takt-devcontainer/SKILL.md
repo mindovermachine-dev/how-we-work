@@ -131,8 +131,8 @@ create the target file in the skill-library repository itself.
 
 ## Verification
 
-After creating or updating the devcontainer files, run
-`Dev Containers: Rebuild and Reopen in Container` in VS Code. If the container
+After creating or updating the devcontainer files, the user only have access to 
+the features after running `Dev Containers: Rebuild and Reopen in Container` in VS Code. If the container
 is already running and this skill is being used only for verification, run the
 checks below from the repository root inside the container.
 
