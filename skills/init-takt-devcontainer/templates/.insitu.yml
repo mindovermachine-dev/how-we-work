@@ -48,19 +48,36 @@ inventory:
     name: Run prettier
     command: prettier --check .
 
-  - id: "install-npm-tools"
-    name: "Install linting and checker tools"
+  - id: "install-markdownlint"
+    name: "Install markdownlint-cli2"
     command: |
-      npm install -g prettier markdownlint-cli2 cspell @cspell/dict-da-dk @mindovermachine-dev/remote-astro-theme
+      command -v markdownlint-cli2
+      if [ $? -ne 0 ]; then
+        npm install -g markdownlint-cli2
+      fi
 
-  - id: verify-npm-tools
-    name: Verify linting tools are available
+  - id: "install-prettier"
+    name: "Install prettier"
+    command: |
+      command -v prettier
+      if [ $? -ne 0 ]; then
+        npm install -g prettier
+      fi
+
+  - id: "install-remote-astro-theme"
+    name: "Install remote-astro-theme"
+    command: |
+      command -v remote-astro-theme
+      if [ $? -ne 0 ]; then
+        npm install -g @mindovermachine-dev/remote-astro-theme
+      fi
+
+  - id: "install-cspell"
+    name: "Install cspell"
     command: |
       command -v cspell
-      command -v markdownlint-cli2
-      command -v prettier
-      command -v remote-astro-theme
-
+      if [ $? -ne 0 ]; then
+        npm install -g cspell @cspell/dict-da-dk
 
   - id: "fix-markdown"
     name: "Fix all fixable markdown issues"
@@ -78,12 +95,15 @@ waves:
     parallel: true
     checks:
       - gh-auth
-      - install-npm-tools
       - install-gh-insitu
       - install-gh-tt
       - install-takt-shortcuts
       - safe-repo
       - repo-gitconfig
+      - install-markdownlint
+      - install-prettier
+      - install-remote-astro-theme
+      - install-cspell
 
   - id: "prep-runner"
     name: "Run to prepare GitHub runner"
@@ -92,7 +112,10 @@ waves:
       - gh-auth
       - install-gh-insitu
       - repo-gitconfig
-      - install-npm-tools
+      - install-markdownlint
+      - install-prettier
+      - install-remote-astro-theme
+      - install-cspell
 
   - id: trunk-worthy
     name: Minimum quality checks before commit
@@ -108,3 +131,4 @@ waves:
     checks:
       - "fix-markdown"
       - "fix-prettier"
+      - "cspell"

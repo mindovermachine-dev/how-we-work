@@ -9,7 +9,7 @@ description: >-
 # Init TakT Devcontainer
 
 Use this skill when a repository needs a standalone devcontainer with the core
-TakT tooling and repository setup, before applying stack or profile skills.
+TakT tooling and repository setup.
 
 ## Use when
 
@@ -72,6 +72,21 @@ target: `.github/workflows/on_semver.yml`
 
 source: `templates/.github/workflows/pr-to-ready.yml`
 target: `.github/workflows/pr-to-ready.yml`
+
+### Documentation
+source: `templates/docs/site.config.mjs`
+target: `docs/site.config.mjs`
+
+In the target `docs/site.config.mjs`, update the <repo-name> placeholder with the actual repository name.
+
+source: `templates/docs/content/overview/getting-started.md`
+target: `docs/content/overview/getting-started.md`
+
+source: `templates/docs/content/install/install.md`
+target: `docs/content/install/install.md`
+
+source: `templates/docs/content/reference/reference.md`
+target: `docs/content/reference/reference.md`
 
 ### Copilot instructions
 source: `templates/.github/copilot-instructions.md`
