@@ -28,7 +28,8 @@
   ],
   "remoteEnv": {
     "GH_TOKEN": "${localEnv:GH_TOKEN}",
-		"GPG_KEY": "${localEnv:_GPG_KEY}",
-		"GPG_TTY": "${containerEnv:GPG_TTY}"
+    "GPG_PRIVATE_KEY": "${localEnv:GPG_PRIVATE_KEY}",
+    "GPG_KEY_ID": "${localEnv:GPG_KEY_ID}",
+    "GPG_PASSPHRASE": "${localEnv:GPG_PASSPHRASE}"
   }
 }

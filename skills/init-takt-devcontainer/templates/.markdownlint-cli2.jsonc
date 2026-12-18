@@ -11,7 +11,8 @@
     "!**/docs/**",
     "!**/tools/**",
     "!**/test-data/**",
-    "!**/.issues/**"
+    "!**/.issues/**",
+    "!**/.agents/**"
   ],
   "config": {
     "MD004": { "style": "dash" },
