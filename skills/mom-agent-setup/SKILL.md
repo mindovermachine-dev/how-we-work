@@ -4,6 +4,8 @@ description: >-
   Set up or migrate project agent instructions to AGENTS.md, link CLAUDE.md,
   and include installed shared skills. Use when asked to configure, consolidate,
   or migrate agent instructions for a Mind over Machine project.
+metadata:
+  mom-kind: setup
 ---
 
 # Agent setup
@@ -53,11 +55,18 @@ request a migration on every task.
 ## Include shared skills
 
 - Prefer organization-wide skills from `mindovermachine-dev/how-we-work` for
-  shared workflows. Project-scope universal skills live in `.agents/skills/`
-  and are committed to the project; installed copies are updated with
-  `gh skill update`, not automatically.
-- Include each installed project skill in the root `AGENTS.md` using its actual
-  repository-relative path, once per skill. For example:
+  shared workflows. Project-scope universal skills live in `.agents/skills/`;
+  installed copies are updated with `gh skill update`, not automatically.
+- Read each installed project skill's `metadata.mom-kind` and apply these
+  defaults, unless the project has chosen otherwise:
+  - `rule`: keep a shared project copy and include it in `AGENTS.md`.
+  - `workflow`: keep a shared project copy, but load it only when relevant.
+  - `setup`: install when needed; normally do not commit or include it.
+- If the classification is missing or unknown, ask the skill's maintainers or
+  the user rather than guessing. Do not remove existing skills, instructions,
+  or intentional exceptions without agreement.
+- Include each project rule in the root `AGENTS.md` using its actual
+  repository-relative path, once per rule. For example:
 
   ```text
   @.agents/skills/mom-unit-tests/SKILL.md

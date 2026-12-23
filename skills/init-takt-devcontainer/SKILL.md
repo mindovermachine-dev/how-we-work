@@ -4,6 +4,8 @@ description: >-
   Initialize a minimal standalone TakT devcontainer with GitHub CLI tooling,
   quality checks, workflows, and repository templates. Apply stack- or
   profile-specific skills separately when needed.
+metadata:
+  mom-kind: setup
 ---
 
 # Init TakT Devcontainer

@@ -5,9 +5,15 @@ description: >-
   maintained test data, coverage, and a single regression-test entry point.
   Use when implementing or fixing behavior that needs tests or working on
   the repository's test suite, fixtures, or coverage configuration.
+metadata:
+  mom-kind: rule
 ---
 
 # Unit testing
+
+Apply this guidance when working on tests, related infrastructure, or behavior
+that needs tests. Including it in project instructions does not require test
+changes or a test run for unrelated tasks.
 
 Use the repository's existing language, test framework, and conventions. First
 inspect its tests, test data, coverage configuration, and test commands. Adapt
