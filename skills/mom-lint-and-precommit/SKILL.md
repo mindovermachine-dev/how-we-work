@@ -24,7 +24,9 @@ gh insitu run fix-all
 
 The `fix-all` wave is expected to run linting and formatting fixes, including
 spell checking. The pre-commit script runs the project's required checks; run
-it directly without making a commit or staging files.
+it directly without making a commit or staging files. Use these as the primary
+checks; do not rerun their individual tools unless needed to diagnose a failure
+or verify a safety concern.
 
 Before running either command, inspect the wave, hook, and working tree.
 Fixers can rewrite files, including unrelated or uncommitted work. Preserve
@@ -45,3 +47,7 @@ only detects issues; address them manually:
 - For file-specific exceptions, use a `cspell:ignore` directive with the
   appropriate comment syntax for that file, for example
   `<!-- cspell:ignore word -->` in Markdown.
+- When files, directories, or text patterns should not be spell-checked, update
+  the project's cspell configuration, such as `.cspell.jsonc`. Use narrowly
+  scoped `ignorePaths` or `ignoreRegExpList` entries and verify they do not
+  suppress unrelated content.
