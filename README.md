@@ -1,28 +1,51 @@
-# skills
+# How We Work
 
-Shared TakT skill library for bootstrapping repositories with a consistent process-first foundation.
+Shared [agent skills](https://agentskills.io/) for Mind over Machine projects.
+Each skill in [`skills/`](skills/) contains instructions and any supporting
+resources needed for a particular workflow.
 
-## Goals
+## Install
 
-- Keep a stable core setup for TakT workflows
-- Layer stack-specific capabilities without copy-paste drift
-- Add profile/context overlays for website, service, docs, and similar repo shapes
+With [GitHub CLI](https://cli.github.com/) 2.90 or later, run this from the
+project repository:
 
-## Layering Model
+```sh
+gh skill install mindovermachine-dev/how-we-work mom-unit-tests --agent universal --scope project
+```
 
-1. `init-takt-devcontainer` (core, required)
-2. `takt-stack-*` (runtime/framework overlays)
-3. `takt-profile-*` (repo-context overlays)
+Replace `mom-unit-tests` with the desired skill name. The universal project
+location is `.agents/skills/`. Review the installed files and commit them to
+share the skill with the project. Agent support and discovery locations vary;
+use `gh skill install --help` for other agents and scopes.
 
-## Initial Contents
+## Update
 
-- Core skill: `.github/skills/init-takt-devcontainer/SKILL.md`
-- Stack stubs: Astro, Jekyll, Python, Golang, Rust
-- Profile stubs: Website, Service, Docs
-- Architecture notes: `docs/architecture.md`
+Installed skills are copies, not live links. From the project repository:
 
-## Next Steps
+```sh
+gh skill update --dry-run
+gh skill update mom-unit-tests
+```
 
-- Fill each stack skill with concrete file templates and validation checks
-- Define a compatibility matrix between stacks and profiles
-- Add smoke-test scripts for generated scaffolds
+Review and commit updates. Pinned skills are skipped unless unpinned; see
+`gh skill update --help`.
+
+## Include in project instructions
+
+Agents can select installed skills when relevant. To make a skill part of a
+project's instructions, add an explicit reference to the root `AGENTS.md`:
+
+```markdown
+Before writing or changing tests, read and follow
+`.agents/skills/mom-unit-tests/SKILL.md`.
+```
+
+Copilot CLI and Claude Code also support an unconditional `@` file import:
+
+```text
+@.agents/skills/mom-unit-tests/SKILL.md
+```
+
+The import includes the file as instructions; it does not invoke the skill.
+Instruction discovery and import support vary by agent, so verify them in each
+client.
