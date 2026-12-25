@@ -34,6 +34,9 @@ These are defaults, not restrictions: a project may choose differently when
 reproducibility, auditability, or its workflow warrants it. If a skill has no
 classification or an unknown value, ask its maintainers rather than guessing.
 
+Use [`mom-docs`](skills/mom-docs/) for project documentation sites and
+[`mom-takt`](skills/mom-takt/) for issue-driven development and delivery.
+
 `mom-kind` is our convention, not a feature enforced by the Agent Skills
 specification, GitHub CLI, or agent clients. Older or external skills may lack
 this metadata. Keep descriptions clear about when to use a skill, and make
