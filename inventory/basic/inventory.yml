@@ -1,0 +1,32 @@
+inventory:
+  - id: "cspell"
+    name: "Spell Check"
+    command: "cspell"
+
+  - id: "markdownlint"
+    name: "Markdown Lint"
+    command: "markdownlint-cli2"
+
+  - id: "prettier"
+    name: "Prettier Format Check"
+    command: "prettier --check ."
+
+  - id: "gh-auth"
+    name: "GitHub Authentication"
+    command: "gh auth status"
+
+  - id: "install-takt"
+    name: "Install Takt"
+    command: "gh extension install devx-cafe/gh-tt"
+
+  - id: "install-takt-shortcuts"
+    name: "Install Takt Shortcuts"
+    command: |
+      gh alias set workon '!gh tt workon "$@"' --clobber 
+      gh alias set wrapup '!gh tt wrapup "$@"' --clobber
+      gh alias set deliver '!gh tt deliver "$@"' --clobber
+      gh alias set semver '!gh tt semver "$@"' --clobber
+
+  - id: "safe-repo"
+    name: "Mark repository as safe for git operations"
+    command: "git config --global --add safe.directory $(pwd)"
