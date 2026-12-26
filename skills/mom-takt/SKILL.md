@@ -24,6 +24,10 @@ TakT configuration, workflows, working tree, branch, and issue context before
 acting. Preserve unrelated work and never rewrite history or change branches
 when doing so would overwrite it.
 
+When issue exploration is useful or requested, use the optional `mom-ferc`
+skill to shape the issue with the human before starting implementation.
+Publishing an issue does not itself authorize work or delivery.
+
 ## Work on an issue
 
 - Work in the repository containing the issue. For cross-repository work, use
