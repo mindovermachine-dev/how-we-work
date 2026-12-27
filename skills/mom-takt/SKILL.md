@@ -38,10 +38,55 @@ Publishing an issue does not itself authorize work or delivery.
 - Make focused changes, run the applicable checks, and report results.
   Engage the relevant `RESPONSIBLES` during development as the project
   requires; their involvement is mentorship, not a mandatory PR approval.
+- Maintain the decision log described below during issue work.
 - When authorized to commit and push, `gh tt wrapup` saves progress on the
   issue branch and may notify responsibles. It stages all changes when
   nothing is already staged; inspect the worktree first, or use its explicit
   `-- add` form to stage only intended paths. Preserve existing staged work.
+
+## Decision log
+
+Maintain `.issues/ISSUE-decision-log.md`, replacing `ISSUE` with the issue
+number. Create it when the first consequential decision is made, and append
+decisions as work proceeds. Preserve any existing log, and keep separate logs
+for issues in different repositories.
+
+Record choices that affect scope, behavior, trade-offs, or delivery, not a
+transcript of routine actions. Give each decision a heading and use this format:
+
+```markdown
+- **Decision-maker:** Human or agent
+- **Decision:** What was decided
+- **Rationale:** Why
+- **Previous approach:** When applicable
+- **Alternative:** When applicable
+```
+
+Include relevant consequences and supporting references when available.
+For the decision-maker, include the human's GitHub handle or the agent's model
+when known. Identify uncertain or reconstructed rationale; do not guess
+identities or models, invent facts, or include secrets or unnecessary private
+session contents.
+
+Before an authorized wrapup, inspect the index and working tree. Keep the log
+out of the commit: use `gh tt wrapup` with explicit `-- add` arguments that
+select intended files individually, not directories or broad pathspecs, and
+verify that the log is not already staged. Do not silently unstage existing
+work; if the log is staged, stop and resolve that with its owner. Do not run
+wrapup without authorization.
+
+After each successful wrapup, publish the log to its issue:
+
+```sh
+gh issue comment ISSUE --body-file .issues/ISSUE-decision-log.md
+```
+
+Replace both occurrences of `ISSUE` with the issue number. Only remove the
+local log after confirming the comment was recorded successfully. If work
+continues, start a new log for the next wrapup. If there is no log, do not
+post an empty comment.
+
+If publication fails, report the error and retain the log for retry.
 
 ## Human-led delivery
 
