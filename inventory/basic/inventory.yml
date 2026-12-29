@@ -60,7 +60,7 @@ inventory:
   - id: "gpg-auth"
     name: "Configure GPG signing"
     command: |
-      "./gpg-container.sh"
+      "?/gpg-container.sh"
 
   - id: "fix-markdown"
     name: "Fix all fixable markdown issues"
